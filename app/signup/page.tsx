@@ -1,7 +1,6 @@
 "use client"
 
 import type React from "react"
-
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { useAuth } from "@/lib/auth-context"
@@ -32,8 +31,9 @@ export default function SignupPage() {
     try {
       await signup(email, password, name)
       router.push("/meals")
-    } catch (err) {
-      setError("Signup failed. Please try again.")
+    } catch (err: any) {
+      // ✅ Show backend error message if available
+      setError(err.message || "Signup failed. Please try again.")
     } finally {
       setLoading(false)
     }
@@ -82,7 +82,12 @@ export default function SignupPage() {
               />
             </div>
 
-            {error && <div className="p-3 bg-destructive/10 text-destructive text-sm rounded-lg">{error}</div>}
+            {/* ✅ Dynamic error message display */}
+            {error && (
+              <div className="p-3 bg-destructive/10 text-destructive text-sm rounded-lg">
+                {error}
+              </div>
+            )}
 
             <Button type="submit" className="w-full" disabled={loading}>
               {loading ? "Creating account..." : "Sign Up"}

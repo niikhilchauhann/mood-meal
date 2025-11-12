@@ -1,24 +1,24 @@
-import { type NextRequest, NextResponse } from "next/server"
-
-// Mock user database - in production, use real database
-const users = [
-  { id: "1", email: "demo@example.com", password: "demo123", name: "Demo User" },
-  { id: "2", email: "test@example.com", password: "test123", name: "Test User" },
-]
+import { NextRequest, NextResponse } from "next/server"
 
 export async function POST(request: NextRequest) {
   try {
     const { email, password } = await request.json()
 
-    const user = users.find((u) => u.email === email && u.password === password)
+    const res = await fetch("http://localhost:5000/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    })
 
-    if (!user) {
-      return NextResponse.json({ error: "Invalid credentials" }, { status: 401 })
+    const data = await res.json()
+
+    if (!res.ok) {
+      return NextResponse.json({ error: data.error || "Invalid credentials" }, { status: res.status })
     }
 
-    const { password: _, ...userWithoutPassword } = user
-    return NextResponse.json(userWithoutPassword)
+    return NextResponse.json(data)
   } catch (error) {
+    console.error("Login API Error:", error)
     return NextResponse.json({ error: "Server error" }, { status: 500 })
   }
 }
