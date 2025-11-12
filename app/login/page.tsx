@@ -1,7 +1,6 @@
 "use client"
 
 import type React from "react"
-
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { useAuth } from "@/lib/auth-context"
@@ -25,8 +24,9 @@ export default function LoginPage() {
     try {
       await login(email, password)
       router.push("/meals")
-    } catch (err) {
-      setError("Invalid email or password. Try demo@example.com / demo123")
+    } catch (err: any) {
+      // ✅ Show actual backend error if available
+      setError(err.message || "Invalid email or password")
     } finally {
       setLoading(false)
     }
@@ -64,7 +64,12 @@ export default function LoginPage() {
               />
             </div>
 
-            {error && <div className="p-3 bg-destructive/10 text-destructive text-sm rounded-lg">{error}</div>}
+            {/* ✅ Error message display */}
+            {error && (
+              <div className="p-3 bg-destructive/10 text-destructive text-sm rounded-lg">
+                {error}
+              </div>
+            )}
 
             <Button type="submit" className="w-full" disabled={loading}>
               {loading ? "Signing in..." : "Sign In"}

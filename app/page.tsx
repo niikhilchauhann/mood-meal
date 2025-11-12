@@ -80,7 +80,7 @@ export default function Home() {
             backgroundAttachment: "fixed",
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-background/70 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background/30 via-background/30 to-background/30 z-10" />
 
         <div className="relative z-20 max-w-4xl mx-auto text-center">
           <div className={`${mounted ? "animate-slide-in" : "opacity-0"}`}>
@@ -94,7 +94,7 @@ export default function Home() {
               </span>
             </h1>
 
-            <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-3xl mx-auto text-balance leading-relaxed font-light">
+            <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-3xl mx-auto text-balance leading-relaxed font-light text-white">
               Discover the perfect dishes tailored to your emotions. Whether you're happy, sad, angry, energetic, or
               romantic, we have the recipes to match your mood and elevate your dining experience.
             </p>

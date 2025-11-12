@@ -23,7 +23,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
   const [loading, setLoading] = useState(true)
 
-  // Check if user is logged in on mount
+  // ✅ Check if user exists in localStorage when app loads
   useEffect(() => {
     const storedUser = localStorage.getItem("user")
     if (storedUser) {
@@ -36,6 +36,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setLoading(false)
   }, [])
 
+  // ✅ LOGIN — connects to your Next.js route → backend at localhost:5000/api/auth/login
   const login = async (email: string, password: string) => {
     const response = await fetch("/api/auth/login", {
       method: "POST",
@@ -43,37 +44,43 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       body: JSON.stringify({ email, password }),
     })
 
+    const data = await response.json()
     if (!response.ok) {
-      throw new Error("Login failed")
+      throw new Error(data.error || "Login failed")
     }
 
-    const userData = await response.json()
-    setUser(userData)
-    localStorage.setItem("user", JSON.stringify(userData))
+    setUser(data)
+    localStorage.setItem("user", JSON.stringify(data))
   }
 
+  // ✅ SIGNUP — connects to your Next.js route → backend at localhost:5000/api/auth/register
   const signup = async (email: string, password: string, name: string) => {
-    const response = await fetch("/api/auth/signup", {
+    const response = await fetch("http://localhost:5000/api/auth/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password, name }),
     })
 
+    const data = await response.json()
     if (!response.ok) {
-      throw new Error("Signup failed")
+      throw new Error(data.error || "Signup failed")
     }
 
-    const userData = await response.json()
-    setUser(userData)
-    localStorage.setItem("user", JSON.stringify(userData))
+    setUser(data)
+    localStorage.setItem("user", JSON.stringify(data))
   }
 
+  // ✅ LOGOUT — clears session
   const logout = () => {
     setUser(null)
     localStorage.removeItem("user")
   }
 
-  return <AuthContext.Provider value={{ user, loading, login, signup, logout }}>{children}</AuthContext.Provider>
+  return (
+    <AuthContext.Provider value={{ user, loading, login, signup, logout }}>
+      {children}
+    </AuthContext.Provider>
+  )
 }
 
 export function useAuth() {
